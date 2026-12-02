@@ -7,6 +7,11 @@ public class AddEnergyButton : MonoBehaviour
 
     public void Add()
     {
-        energy.current += amount;
+        float bonus = 0;
+
+        if (UpgradeManager.Instance != null)
+            bonus = UpgradeManager.Instance.EnergyGainBonus;
+
+        energy.current += amount + bonus;
     }
 }
