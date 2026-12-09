@@ -11,7 +11,12 @@ public class energy : MonoBehaviour
 
     private void Update()
     {
-        max = maxEnergy;
+        float bonus = 0;
+
+        if (UpgradeManager.Instance != null)
+            bonus = UpgradeManager.Instance.MaxEnergyBonus;
+
+        max = maxEnergy + bonus;
 
         if (current > max)
             current = max;
